@@ -98,8 +98,8 @@ Get-FileHash .\wavex-sdk-0.1.0-windows-amd64.zip -Algorithm SHA256   # compare w
 
 ## Licence and support
 
-The SDK is free to use for building apps that connect to WAVEX gateways. The WAVEX protocol itself is open source:
-[wavexVPN/wavex](https://github.com/wavexVPN/wavex). Questions and bugs: [Issues](https://github.com/wavexVPN/wavex-sdk/issues).
+The SDK is free to use for building apps that connect to WAVEX gateways. The WAVEX protocol's source is public
+(Business Source License 1.1, Apache-2.0 four years after each release): [wavexVPN/wavex](https://github.com/wavexVPN/wavex). Questions and bugs: [Issues](https://github.com/wavexVPN/wavex-sdk/issues).
 Security issues: [WAVEX security policy](https://github.com/wavexVPN/wavex/security/policy).
 
 ---
