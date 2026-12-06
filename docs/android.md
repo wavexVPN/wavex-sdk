@@ -5,11 +5,11 @@ SDK does the protocol.
 
 | | |
 |---|---|
-| **Library** | `wavex.aar` (Java/Kotlin package `org.wavex.mobile`) |
+| **Library** | `io.github.wavexvpn:wavex-android` on Maven Central (Java/Kotlin package `org.wavex.mobile`) |
 | **Android** | 7.0 (API 24) and newer: phones, tablets, Android TV, Chromebooks |
 | **CPUs** | arm64-v8a, armeabi-v7a, x86_64, x86 |
 | **Size in your app** | about 2 MB per CPU type, so about 2 MB per download from Google Play |
-| **Status** | Preview, tested on Android 13 (Samsung Galaxy Note20 Ultra) |
+| **Version** | 1.0.0, tested on Android 13 (Samsung Galaxy Note20 Ultra) |
 
 **What the SDK does for you:**
 - **Connects in one round trip** with a post-quantum handshake (X25519 + ML-KEM-768).
@@ -45,24 +45,24 @@ The [example app](../examples/android) is all of this in two Kotlin files: build
 
 ### 1. Add the library
 
-Download `wavex-sdk-<version>-android.zip` from the
-[latest release](https://github.com/wavexVPN/wavex-sdk/releases/latest). Check its SHA-256 against `SHA256SUMS`, then
-copy `wavex.aar` into your app's `libs/` folder:
+The SDK is on **Maven Central**, which every Android project already uses:
 
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation(files("libs/wavex.aar"))
+    implementation("io.github.wavexvpn:wavex-android:1.0.0")
 }
 ```
 
-If you shrink your app with R8 (`isMinifyEnabled = true`), keep the SDK's classes. Its native code calls them by name:
+<details>
+<summary>Without Maven: the .aar file</summary>
 
-```proguard
-# app/proguard-rules.pro
--keep class org.wavex.** { *; }
--keep class go.** { *; }
-```
+Download `wavex-sdk-<version>-android.zip` from the [releases](https://github.com/wavexVPN/wavex-sdk/releases), check
+its SHA-256 against `SHA256SUMS`, copy `wavex.aar` to `app/libs/`, and use `implementation(files("libs/wavex.aar"))`.
+</details>
+
+Nothing else to set up: the library brings its own R8/ProGuard rules, so release builds with `isMinifyEnabled = true`
+keep what the SDK needs.
 
 ### 2. Declare the service
 
@@ -310,7 +310,7 @@ message you can show.
 | `newClientWithKeys(server, serverKey, privateKey, name, deviceInfo, routeAll, vpn, listener)` | `Client` | The same from separate parts: `server` as `host:port`, keys in base64. |
 | `newPrivateKey()` | `String` | A new device key (base64). |
 | `publicKey(privateKey)` | `String` | Its public half, to register with `wavex-gateway add NAME -key …`. |
-| `Version` | `String` | The SDK's version, e.g. `"0.2.0"`. |
+| `Version` | `String` | The SDK's version, e.g. `"1.0.0"`. |
 | `Disconnected`, `Connecting`, `Connected`, `Reconnecting` | `Long` | The states. |
 
 ### `Client`
@@ -353,7 +353,7 @@ carries on across network changes.
 | `not a WAVEX device file` | The text isn't the JSON from `wavex-gateway add`. Watch for stray characters when it's pasted. |
 | `the device file has no private key` | The file was made with `add -key`: connect with `newClientWithKeys` and the device's own key. |
 | `The VPN permission was withdrawn` | The user turned your VPN off, or another VPN app took over. Call `VpnService.prepare` again. |
-| `UnsatisfiedLinkError` or `ClassNotFoundException` in release builds | R8 removed the SDK's classes. Add the keep rules from step 1. |
+| `UnsatisfiedLinkError` or `ClassNotFoundException` in release builds | Your own R8 rules removed the SDK's classes: make sure nothing overrides `-keep class org.wavex.** { *; }` and `-keep class go.** { *; }`. |
 | Connected, but no websites load | Usually DNS: add the `dns` servers to the Builder. With a custom DNS app, exclude it with `addDisallowedApplication`. |
 | `ForegroundServiceTypeException` on Android 14+ | Declare `foregroundServiceType="systemExempted"` and its permission (step 2), and pass the type to `startForeground`. |
 

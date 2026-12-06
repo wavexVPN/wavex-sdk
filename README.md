@@ -14,7 +14,7 @@ protocol:
 
 | Platform | Library | Guide | Status |
 |---|---|---|---|
-| **Android** 7.0+ | `wavex.aar` (Kotlin / Java) | [**Android guide**](docs/android.md) · [example app](examples/android) | Preview · [download](https://github.com/wavexVPN/wavex-sdk/releases/tag/v0.2.0) |
+| **Android** 7.0+ | `io.github.wavexvpn:wavex-android` on Maven Central (Kotlin / Java) | [**Android guide**](docs/android.md) · [example app](examples/android) | **1.0.0** · [download](https://github.com/wavexVPN/wavex-sdk/releases/tag/v1.0.0) |
 | **Windows** 10 / 11, x64 | `wavex.dll` (C API: C, C++, C#, Rust, Python, Delphi, Flutter FFI) | [**Windows guide**](docs/windows.md) · [examples](examples) | Preview · [download](https://github.com/wavexVPN/wavex-sdk/releases/tag/v0.1.0) |
 | iOS, macOS | NetworkExtension | | Planned |
 | Linux | | the [`wavex` command](https://github.com/wavexVPN/wavex/tree/main/cli) today | Planned |
@@ -32,7 +32,11 @@ protocol:
    In production your app can make its own key and register only the public half.
 3. **Connect from your app**, in a few lines.
 
-**Android (Kotlin):**
+**Android (Kotlin)**, from Maven Central:
+
+```kotlin
+implementation("io.github.wavexvpn:wavex-android:1.0.0")      // app/build.gradle.kts
+```
 
 ```kotlin
 val client = Mobile.newClient(deviceFile, "Android 15 · MyApp 1.0", true, vpn, listener)

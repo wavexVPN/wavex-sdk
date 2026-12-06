@@ -28,5 +28,5 @@ android {
 }
 
 dependencies {
-    implementation(files("libs/wavex.aar")) // from the WAVEX SDK release (or mobile/build-android.sh)
+    implementation("io.github.wavexvpn:wavex-android:1.0.0") // the WAVEX SDK, from Maven Central
 }
